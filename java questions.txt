@@ -1,0 +1,234 @@
+1.What is the role of the  instance operator?Give an example.
+
+=The instance of operator is used to test whether an object is an instance of a specific class or a subclass of that class.
+
+*instance of works with classes and interfaces
+
+Syntax:
+
+object instanceof ClassName
+
+
+2.How does java handle multiple inheritance using interface illustrate with an example?
+
+= Java, multiple inheritance 
+example: {inheriting from more than one class}
+
+ "is not allowed to avoid ambiguity problems — but Java supports multiple inheritance through interfaces."
+
+
+3.What is dynamic binding ? How is different from static binding?
+
+= Binding means linking a method call to the actual method code that will be executed.
+
+ there are two types of binding:
+
+1.Static Binding (Early Binding)
+
+==the method call is resolved at compile-time, it’s called static binding
+
+   Static methods
+
+*Final methods
+
+*Private methods
+
+*Method overloading
+
+2.Dynamic Binding (Late Binding)
+
+ the method call is resolved at runtime, it’s called dynamic binding.
+
+
+*Overridden methods (in inheritance)
+
+*Non-static methods
+
+
+
+4.Explain how the this and super keywords are used in java with example?
+
+=refers to the immediate parent class object.
+
+Uses of super:
+
+--To access parent class variables or methods (that are hidden by child class).
+
+--To call parent class constructor.
+
+
+using this and super:
+
+                   this                       super
+	Current class object	           Parent class object
+
+
+
+
+5.what is constructor overloading? How does it differ from method overloading?
+
+= Constructor Overloading means having more than one constructor in the same class, but with different                      parameter lists (different number or types of parameters).
+
+   It allows objects of a class to be initialized in multiple ways.
+
+6.Illustrate with an example for upcasting and down casting in inheritance?
+=
+upcasting :
+
+Upcasting means assigning a child class object to a parent class reference.
+It is done automatically (implicit casting).
+
+Downcasting:
+
+Downcasting means assigning a parent class reference back to a child class reference.
+It is explicit casting (you must specify the cast manually).
+
+*** Used when you want to access child-specific members.
+
+
+7.How to default and static methods in interface enhance abstraction?
+
+= Default and static methods on the interface from enhance abstraction ....
+
+Default Methods: A default method is a method in an interface that has a default implementation using the keyword default
+
+Static Methods:  A static method in an interface belongs to the interface itself, not to the implementing class.
+          
+
+
+8.What is the difference between  Is-A and HAS-A relationships in oop?
+= Is-A
+
+*The IS-A relationship represents inheritance — when one class extends another class.
+
+*It means one class is a subtype (child) of another supertype (parent)
+
+HAS-A
+
+*The HAS-A relationship represents composition or aggregation — when one class contains a reference to another class.
+
+*It means a class “has” an instance of another class as a member.
+
+
+9.Write a program to illustrate dynamic method dispatch in java?
+
+=Dynamic Method Dispatch (also known as Runtime Polymorphism) 
+      Is the mechanism by which a call to an overridden method is resolved at runtime, not at compile time.
+
+10.Write  a program to demonstrate multiple interface implementation?
+=* Both Printable and Showable are interfaces.
+
+ * Display implements both interfaces.
+
+11.Differentiate between Collection and Collections in java?
+
+=                               *Collection :[Interface]
+
+  Collection is a root interface in the Java Collections Framework (JCF).
+It represents a group of objects — known as elements — and defines basic operations like add, remove, and iterate.
+
+                                 *Collections:[utility class]
+
+Collections is a utility class in that provides static methods to operate on or return collections.
+
+
+12.Explain the difference between List, Set, Map?
+
+=LIST:List is an ordered collection that allows duplicate elements.
+      Each element can be accessed using an index (like an array).
+
+=SET :Set is an unordered collection that does not allow duplicates.
+
+=MAP :Map is a collection of key–value pairs (like a dictionary).
+      Each key is unique, but values can be duplicate.
+
+
+13.what is the difference between  HashMap ,LinkedHashMap,
+= HashMap:
+        HashMap is an unordered collection that stores data in key–value pairs using hashing.
+
+
+
+=LinkedHashmap:
+LinkedHashMap is a subclass of HashMap that maintains a doubly linked list to preserve insertion order of elements.
+
+14.Write  a program to remove all duplicates from a list of strings while maintaing order?
+
+= 
+
+public class RemoveDuplicates {
+    public static void main(String[] args) {
+        
+        List<String> names = new ArrayList<>();
+        names.add("Apple");
+        names.add("Banana");
+        names.add("Apple");
+        names.add("Orange");
+        names.add("Banana");
+        names.add("Grapes");
+
+        System.out.println("Original List: " + names);
+
+
+15.Write a program to convert a list of integers  to a comma-separated string using streams?
+
+=
+
+public class ListToCommaSeparatedString {
+    public static void main(String[] args) {
+        
+        List<Integer> numbers = Arrays.asList(10, 20, 30, 40, 50);
+
+        
+        String result = numbers.stream()
+                               .map(String::valueOf)  // Convert each integer to string
+                               .collect(Collectors.joining(", ")); // Join with commas
+
+       
+        System.out.println("Comma-separated string: " + result);
+    }
+}
+  
+
+
+16.Write a program to count the total number of values in a list of strings using stream?
+
+= 
+
+public class CountStrings {
+    public static void main(String[] args) {
+        
+        List<String> names = Arrays.asList("Apple", "Banana", "Cherry", "Mango", "Banana");
+
+       
+        long count = names.stream().count();
+
+        System.out.println("Total number of values in the list: " + count);
+    }
+}
+
+
+17.write a program to filter strings starting with "A",Convert them to uppercase and sort alphabetically?
+
+= 
+
+public class FilterAndSortStrings {
+    public static void main(String[] args) {
+        
+        List<String> names = Arrays.asList("Apple", "banana", "Avocado", "Apricot", "Mango", "almond");
+
+       
+        List<String> result = names.stream()
+                                   .filter(s -> s.toLowerCase().startsWith("a")) with 'A' or 'a'
+                                   .map(String::toUpperCase)                     
+                                   .sorted()                                     
+                                   .collect(Collectors.toList());                
+
+    
+        System.out.println("Filtered, Uppercased, and Sorted Strings: " + result);
+    }
+}
+
+
+
+  
